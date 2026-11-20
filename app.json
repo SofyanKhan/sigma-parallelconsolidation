@@ -1,0 +1,43 @@
+{
+  "id": "f6472b50-6304-44c4-9f50-eb5b77f13f9f",
+  "name": "OChannel Parallel Consolidation",
+  "publisher": "Robosol",
+  "version": "1.0.0.0",
+  "brief": "Parallel consolidation of web orders for comparison with the Sales Orders of the OChannel process.",
+  "description": "Consolidates the accepted web orders during the day into parallel tables (one consolidated order = one future Sales Order, Knapp / Manual split) without creating Sales Orders. After the existing OChannel Process Web Orders jobs have created the Sales Orders, the consolidated orders are compared with those Sales Orders.",
+  "privacyStatement": "",
+  "EULA": "",
+  "help": "",
+  "url": "",
+  "logo": "",
+  "dependencies": [
+    {
+      "id": "932326fa-e5e0-46a0-87c9-1aa01a038111",
+      "name": "Ochannel 2.0",
+      "publisher": "Robosol",
+      "version": "24.0.2.15"
+    },
+    {
+      "id": "5b6c6c41-8944-489c-8020-627e5ff808d3",
+      "name": "Knapp Integration",
+      "publisher": "Robosol",
+      "version": "24.0.0.66"
+    },
+    {
+      "id": "89b2d3ff-cff9-4506-9a14-597a5b6d370f",
+      "name": "Interim WMS BC Customisation",
+      "publisher": "Robosol",
+      "version": "24.1.0.49"
+    }
+  ],
+  "screenshots": [],
+  "platform": "23.0.0.0",
+  "application": "23.0.0.0",
+  "idRanges": [
+    {
+      "from": 90800,
+      "to": 90849
+    }
+  ],
+  "runtime": "14.0"
+}
