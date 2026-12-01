@@ -25,6 +25,11 @@ page 90804 "PC Consol. Web Order Links"
                 {
                     ApplicationArea = All;
                 }
+                field("Web Order Created At"; Rec."Web Order Created At")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies when the web order was created. It is checked against the PC release cut-off time of the shipping agent.';
+                }
                 field("Item No."; Rec."Item No.")
                 {
                     ApplicationArea = All;

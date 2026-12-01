@@ -41,6 +41,11 @@ table 90802 "PC Consol. Web Order Link"
         {
             Caption = 'Created At';
         }
+        //SystemCreatedAt of the web order (Interim Sales Header), checked against the PC Release Cut-off Time
+        field(9; "Web Order Created At"; DateTime)
+        {
+            Caption = 'Web Order Created At';
+        }
     }
 
     keys

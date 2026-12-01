@@ -51,6 +51,11 @@ page 90801 "PC Consolidated Order Card"
                 {
                     ApplicationArea = All;
                 }
+                field("Release Cut-off Time"; Rec."Release Cut-off Time")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the PC release cut-off time of the shipping agent. Web orders created after this time are consolidated from the next day on.';
+                }
                 field("No. of Lines"; Rec."No. of Lines")
                 {
                     ApplicationArea = All;

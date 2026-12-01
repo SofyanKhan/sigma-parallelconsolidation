@@ -2,7 +2,7 @@
   "id": "f6472b50-6304-44c4-9f50-eb5b77f13f9f",
   "name": "OChannel Parallel Consolidation",
   "publisher": "Robosol",
-  "version": "1.0.0.0",
+  "version": "28.0.0.0",
   "brief": "Parallel consolidation of web orders for comparison with the Sales Orders of the OChannel process.",
   "description": "Consolidates the accepted web orders during the day into parallel tables (one consolidated order = one future Sales Order, Knapp / Manual split) without creating Sales Orders. After the existing OChannel Process Web Orders jobs have created the Sales Orders, the consolidated orders are compared with those Sales Orders.",
   "privacyStatement": "",

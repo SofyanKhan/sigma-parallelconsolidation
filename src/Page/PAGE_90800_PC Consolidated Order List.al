@@ -57,6 +57,11 @@ page 90800 "PC Consolidated Order List"
                     ApplicationArea = All;
                     ToolTip = 'Specifies the departure time of the shipping agent service (route). The Process Web Orders jobs filter on it.';
                 }
+                field("Release Cut-off Time"; Rec."Release Cut-off Time")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the PC release cut-off time of the shipping agent. Web orders created after this time are consolidated from the next day on.';
+                }
                 field("No. of Lines"; Rec."No. of Lines")
                 {
                     ApplicationArea = All;

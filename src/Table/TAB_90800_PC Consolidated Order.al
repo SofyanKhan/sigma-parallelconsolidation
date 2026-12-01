@@ -129,6 +129,14 @@ table 90800 "PC Consolidated Order"
         {
             Caption = 'Compared At';
         }
+        //PC Release Cut-off Time of the Shipping Agent: web orders created after it are consolidated from the next day on
+        field(36; "Release Cut-off Time"; Time)
+        {
+            Caption = 'Release Cut-off Time';
+            FieldClass = FlowField;
+            CalcFormula = lookup("Shipping Agent"."PC Release Cut-off Time" where(Code = field("Shipping Agent Code")));
+            Editable = false;
+        }
         field(30; "Sell-to Customer Name"; Text[100])
         {
             Caption = 'Sell-to Customer Name';

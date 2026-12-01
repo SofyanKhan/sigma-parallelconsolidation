@@ -21,6 +21,8 @@ codeunit 90800 "PC Consolidation Mgt"
 
     var
         G_KnappBatchSize: Integer;
+        G_ReleaseCutoffTimes: Dictionary of [Code[10], Time];
+        G_CutoffReferenceDate: Date;
 
     procedure AddWebOrder(_InterimSH: Record "Interim Sales Header")
     var
@@ -46,6 +48,63 @@ codeunit 90800 "PC Consolidation Mgt"
         L_PCConsolWebOrderLink.SetRange("Web Order No.", _WebOrderNo);
         exit(not L_PCConsolWebOrderLink.IsEmpty);
     end;
+
+    #Region Release cut-off
+    //True when the web order was created today after the "PC Release Cut-off Time" of its Shipping Agent.
+    //Such a web order is not consolidated today, it is consolidated from the next day on.
+    //No Shipping Agent or blank cut-off time = no cut-off. Date and time are in the time zone of the session.
+    procedure IsAfterReleaseCutoff(_InterimSH: Record "Interim Sales Header"): Boolean
+    var
+        L_CutoffTime: Time;
+        L_Today: Date;
+        L_CreatedDate: Date;
+    begin
+        if _InterimSH.SystemCreatedAt = 0DT then
+            exit(false);
+        L_Today := GetCutoffReferenceDate();
+        L_CreatedDate := DT2Date(_InterimSH.SystemCreatedAt);
+        //Test date (ASOF): web orders created after that day did not exist yet on that day
+        if L_CreatedDate > L_Today then
+            exit(true);
+        //Created on an earlier day: consolidate it now
+        if L_CreatedDate < L_Today then
+            exit(false);
+        L_CutoffTime := GetReleaseCutoffTime(_InterimSH."Shipping Agent Code");
+        if L_CutoffTime = 0T then
+            exit(false);
+        exit(DT2Time(_InterimSH.SystemCreatedAt) > L_CutoffTime);
+    end;
+
+    //Testing only (Parameter String ASOF=yyyy-mm-dd of the PC Consolidation Job): the cut-off is checked as if this date
+    //was today, so a past day of a restored environment can be replayed. 0D = Today (normal use).
+    procedure SetCutoffReferenceDate(_ReferenceDate: Date)
+    begin
+        G_CutoffReferenceDate := _ReferenceDate;
+    end;
+
+    procedure GetCutoffReferenceDate(): Date
+    begin
+        if G_CutoffReferenceDate <> 0D then
+            exit(G_CutoffReferenceDate);
+        exit(Today());
+    end;
+
+    procedure GetReleaseCutoffTime(_ShippingAgentCode: Code[10]): Time
+    var
+        L_ShippingAgent: Record "Shipping Agent";
+        L_CutoffTime: Time;
+    begin
+        if _ShippingAgentCode = '' then
+            exit(0T);
+        if G_ReleaseCutoffTimes.Get(_ShippingAgentCode, L_CutoffTime) then
+            exit(L_CutoffTime);
+        L_ShippingAgent.SetLoadFields("PC Release Cut-off Time");
+        if L_ShippingAgent.Get(_ShippingAgentCode) then
+            L_CutoffTime := L_ShippingAgent."PC Release Cut-off Time";
+        G_ReleaseCutoffTimes.Add(_ShippingAgentCode, L_CutoffTime);
+        exit(L_CutoffTime);
+    end;
+    #EndRegion Release cut-off
 
     #Region Add web order
     //Consolidate Order: same aggregation as CreateTemporaryOrder / CreateTemporarySalesLine of OChannel codeunit 90066.
@@ -262,6 +321,7 @@ codeunit 90800 "PC Consolidation Mgt"
         L_PCConsolWebOrderLink.Quantity := _InterimSL."Qty. to Deliver";
         L_PCConsolWebOrderLink."Trade Partner Code" := _InterimSH."Trade Partner Code";
         L_PCConsolWebOrderLink."Created At" := CurrentDateTime();
+        L_PCConsolWebOrderLink."Web Order Created At" := _InterimSH.SystemCreatedAt;
         L_PCConsolWebOrderLink.Insert();
     end;
     #EndRegion Add web order
